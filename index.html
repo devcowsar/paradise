@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paradise Club Hotels | Luxury Tropical Getaways</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2a9d8f;
+        --secondary: #e9c46a;
+        --accent: #e76f51;
+        --dark: #264653;
+        --light: #f4f1de;
+        --sand: #f4e3c2;
+        --ocean: #1d7f8f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--dark);
+        background: linear-gradient(to bottom, #87ceeb, #2a9d8f);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Header Styles */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        transition: background 0.3s ease;
+      }
+
+      header.scrolled {
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 15px 5%;
+      }
+
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        color: var(--light);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      header.scrolled .logo {
+        color: var(--primary);
+        text-shadow: none;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav li {
+        margin: 0 15px;
+      }
+
+      nav a {
+        color: var(--light);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      header.scrolled nav a {
+        color: var(--dark);
+      }
+
+      nav a:hover {
+        color: var(--secondary);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--light);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      header.scrolled .mobile-menu-btn {
+        color: var(--dark);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 100px 20px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff22" fill-opacity="1" d="M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,149.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>')
+          bottom/cover no-repeat;
+        z-index: -1;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        z-index: 2;
+      }
+
+      .hero .logo {
+        font-size: 4.5rem;
+        margin-bottom: 10px;
+      }
+
+      .tagline {
+        font-size: 1.5rem;
+        color: var(--light);
+        letter-spacing: 4px;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        color: var(--light);
+        font-size: 3.5rem;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero p {
+        color: var(--light);
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: var(--accent);
+        color: white;
+        padding: 15px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .cta-button:hover {
+        background: #d45a3c;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Selection Section */
+      .selection-section {
+        padding: 100px 20px;
+        background: rgba(255, 255, 255, 0.9);
+        position: relative;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-family: "Playfair Display", serif;
+        color: var(--dark);
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: #666;
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .hotels-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .hotel-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        width: 350px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .hotel-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .hotel-image {
+        height: 220px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .hotel-1 .hotel-image {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          #e9c46a;
+      }
+
+      .hotel-2 .hotel-image {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          #2a9d8f;
+      }
+
+      .hotel-3 .hotel-image {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          #e76f51;
+      }
+
+      .hotel-name {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        color: white;
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        padding: 0 20px;
+      }
+
+      .hotel-details {
+        padding: 25px;
+      }
+
+      .hotel-description {
+        margin-bottom: 20px;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .hotel-features {
+        list-style: none;
+        margin-bottom: 25px;
+        text-align: left;
+      }
+
+      .hotel-features li {
+        padding: 8px 0;
+        border-bottom: 1px dashed #eee;
+        display: flex;
+        align-items: center;
+      }
+
+      .hotel-features li i {
+        color: var(--primary);
+        margin-right: 10px;
+        font-size: 0.9rem;
+      }
+
+      .select-btn {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 14px 30px;
+        border-radius: 30px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        width: 100%;
+        font-size: 1rem;
+      }
+
+      .select-btn:hover {
+        background: #d45a3c;
+      }
+
+      /* Savings Banner */
+      .savings-banner {
+        background: linear-gradient(135deg, var(--primary), var(--ocean));
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        margin: 60px auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        color: white;
+        max-width: 900px;
+      }
+
+      .savings-banner h2 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+        font-family: "Playfair Display", serif;
+      }
+
+      .savings-banner p {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .savings-banner .cta-button {
+        background: var(--secondary);
+        color: var(--dark);
+      }
+
+      .savings-banner .cta-button:hover {
+        background: #d9b24a;
+      }
+
+      /* Features Section */
+      .features-section {
+        padding: 100px 20px;
+        background: var(--light);
+        position: relative;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      .feature-card p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Testimonials */
+      .testimonials-section {
+        padding: 100px 20px;
+        background: linear-gradient(to bottom, #87ceeb, #2a9d8f);
+        color: white;
+        text-align: center;
+      }
+
+      .testimonials-container {
+        max-width: 1000px;
+        margin: 50px auto 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 15px;
+        width: 300px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+        color: var(--secondary);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 60px 20px 30px;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .footer-column h3 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        color: var(--secondary);
+      }
+
+      .footer-column p,
+      .footer-column li {
+        margin-bottom: 10px;
+        color: #ccc;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-column a:hover {
+        color: var(--secondary);
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transition: background 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        background: var(--primary);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #999;
+        font-size: 0.9rem;
+      }
+
+      /* Decorative elements */
+      .palm {
+        position: absolute;
+        bottom: 0;
+        right: -50px;
+        font-size: 300px;
+        color: rgba(255, 255, 255, 0.1);
+        z-index: -1;
+        transform: rotate(15deg);
+      }
+
+      .wave {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" fill="%23ffffff22"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" /></svg>');
+        background-size: cover;
+        z-index: -1;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .hero .logo {
+          font-size: 3.5rem;
+        }
+
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+
+        nav ul {
+          display: none;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          gap: 30px;
+        }
+      }
+      @media (max-width: 992px) {
+        nav {
+          position: relative;
+        }
+
+        /* ডিফল্টে লুকোনো */
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          right: 5%;
+          left: 5%;
+          background: rgba(255, 255, 255, 0.98);
+          padding: 16px 20px;
+          border-radius: 12px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        /* খুললে দেখাবে */
+        .nav-links.open {
+          display: flex;
+          margin-left: -164px;
+        }
+
+        .nav-links a {
+          color: var(--dark);
+          padding: 10px 0;
+          text-decoration: none;
+          font-weight: 600;
+        }
+
+        header.scrolled .nav-links a {
+          color: var(--dark);
+        }
+
+        .mobile-menu-btn {
+          display: block;
+          position: relative;
+          z-index: 1001;
+        }
+        nav ul {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 120px 20px 60px;
+        }
+
+        .hero .logo {
+          font-size: 2.8rem;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .tagline {
+          font-size: 1.1rem;
+          letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+          font-size: 2.2rem;
+        }
+
+        .hotel-card {
+          width: 100%;
+          max-width: 400px;
+        }
+
+        .palm {
+          font-size: 200px;
+          right: -30px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero .logo {
+          font-size: 2.2rem;
+        }
+
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .cta-button {
+          padding: 12px 30px;
+        }
+
+        .section-title h2 {
+          font-size: 1.8rem;
+        }
+
+        .savings-banner {
+          padding: 30px 20px;
+        }
+
+        .savings-banner h2 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palm">🌴</div>
+    <div class="wave"></div>
+
+    <!-- Header -->
+    <header id="main-header">
+      <div class="logo">Paradise</div>
+      <nav>
+        <ul class="nav-links" id="primary-menu">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Hotels</a></li>
+          <li><a href="#">Destinations</a></li>
+          <li><a href="#">Experiences</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+          aria-label="Toggle menu"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="logo">Paradise</div>
+        <div class="tagline">CLUB HOTELS</div>
+        <h1>Experience Ultimate Luxury in Paradise</h1>
+        <p>
+          Discover our exclusive collection of premium hotels in the world's
+          most breathtaking tropical destinations.
+        </p>
+        <a href="#" class="cta-button">EXPLORE RESORTS</a>
+      </div>
+    </section>
+
+    <!-- Selection Section -->
+    <section class="selection-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>PLEASE SELECT A HOTEL</h2>
+          <p>
+            Choose from our exquisite collection of luxury properties, each
+            offering a unique paradise experience
+          </p>
+        </div>
+
+        <div class="hotels-container">
+          <div class="hotel-card hotel-1">
+            <div class="hotel-image">
+              <div class="hotel-name">Moldbu Hotel</div>
+            </div>
+            <div class="hotel-details">
+              <p class="hotel-description">
+                Luxury urban retreat with panoramic city views and premium
+                amenities in the heart of the metropolis.
+              </p>
+              <ul class="hotel-features">
+                <li><i class="fas fa-check"></i> Rooftop infinity pool</li>
+                <li><i class="fas fa-check"></i> Spa & wellness center</li>
+                <li><i class="fas fa-check"></i> Fine dining restaurant</li>
+                <li><i class="fas fa-check"></i> 24/7 concierge service</li>
+                <li><i class="fas fa-check"></i> Executive lounge access</li>
+              </ul>
+              <button class="select-btn">SELECT HOTEL</button>
+            </div>
+          </div>
+
+          <div class="hotel-card hotel-2">
+            <div class="hotel-image">
+              <div class="hotel-name">Urbaninn</div>
+            </div>
+            <div class="hotel-details">
+              <p class="hotel-description">
+                Modern comfort in the heart of the city with easy access to
+                attractions and business districts.
+              </p>
+              <ul class="hotel-features">
+                <li><i class="fas fa-check"></i> Central downtown location</li>
+                <li><i class="fas fa-check"></i> Complimentary breakfast</li>
+                <li><i class="fas fa-check"></i> Fitness center</li>
+                <li><i class="fas fa-check"></i> Business facilities</li>
+                <li><i class="fas fa-check"></i> Rooftop bar</li>
+              </ul>
+              <button class="select-btn">SELECT HOTEL</button>
+            </div>
+          </div>
+
+          <div class="hotel-card hotel-3">
+            <div class="hotel-image">
+              <div class="hotel-name">Tropics Beach</div>
+            </div>
+            <div class="hotel-details">
+              <p class="hotel-description">
+                Beachfront paradise with direct beach access, tropical gardens,
+                and stunning ocean views.
+              </p>
+              <ul class="hotel-features">
+                <li><i class="fas fa-check"></i> Private beach area</li>
+                <li><i class="fas fa-check"></i> Water sports facilities</li>
+                <li><i class="fas fa-check"></i> Beachside bar & grill</li>
+                <li><i class="fas fa-check"></i> Tropical spa treatments</li>
+                <li><i class="fas fa-check"></i> Sunset cruises</li>
+              </ul>
+              <button class="select-btn">SELECT HOTEL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="savings-banner">
+          <h2>BOOK DIRECT AND SAVE</h2>
+          <p>
+            Enjoy exclusive rates, complimentary upgrades, and premium benefits
+            when you book directly through our website
+          </p>
+          <a href="#" class="cta-button">VIEW SPECIAL OFFERS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose Paradise Club Hotels</h2>
+          <p>
+            Experience the difference with our exclusive amenities and services
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-spa"></i>
+            </div>
+            <h3>Luxury Spa</h3>
+            <p>
+              Indulge in our world-class spa treatments inspired by tropical
+              traditions and natural ingredients.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <h3>Gourmet Dining</h3>
+            <p>
+              Savor exquisite cuisine prepared by award-winning chefs using
+              locally sourced ingredients.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-water"></i>
+            </div>
+            <h3>Water Activities</h3>
+            <p>
+              Enjoy a wide range of water sports and activities from snorkeling
+              to sunset cruises.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-concierge-bell"></i>
+            </div>
+            <h3>Personalized Service</h3>
+            <p>
+              Experience impeccable service with dedicated staff attending to
+              your every need.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3>Wellness Programs</h3>
+            <p>
+              Join our curated wellness programs including yoga, meditation, and
+              fitness classes.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-cocktail"></i>
+            </div>
+            <h3>Exclusive Bars</h3>
+            <p>
+              Unwind at our stylish bars featuring signature cocktails and
+              breathtaking views.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Guest Experiences</h2>
+          <p>Discover what our guests have to say about their stay with us</p>
+        </div>
+
+        <div class="testimonials-container">
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "Our stay at Tropics Beach was absolutely magical. The private
+              beach was pristine, and the staff went above and beyond to make
+              our anniversary special."
+            </p>
+            <p class="testimonial-author">- Sarah and Michael Johnson</p>
+          </div>
+
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "The Urbaninn provided the perfect urban escape. The rooftop bar
+              had stunning city views, and the location couldn't be beat for
+              exploring the city."
+            </p>
+            <p class="testimonial-author">- David Chen</p>
+          </div>
+
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "Moldbu Hotel exceeded all our expectations. The spa treatments
+              were rejuvenating, and the dining experience was nothing short of
+              extraordinary."
+            </p>
+            <p class="testimonial-author">- The Williams Family</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Paradise Club Hotels</h3>
+            <p>
+              Luxury resorts in the world's most beautiful tropical
+              destinations. Experience paradise with us.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3>Our Hotels</h3>
+            <ul>
+              <li><a href="#">Moldbu Hotel</a></li>
+              <li><a href="#">Urbaninn</a></li>
+              <li><a href="#">Tropics Beach</a></li>
+              <li><a href="#">Coming Soon</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-phone"></i> +1 (800) PARADISE</p>
+            <p><i class="fas fa-envelope"></i> info@paradiseclubhotels.com</p>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> 123 Ocean Boulevard,
+              Tropical Island
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>Subscribe to receive special offers and updates</p>
+            <form>
+              <input
+                type="email"
+                placeholder="Your Email"
+                style="
+                  padding: 10px;
+                  width: 100%;
+                  margin-bottom: 10px;
+                  border-radius: 5px;
+                  border: none;
+                "
+              />
+              <button type="submit" class="select-btn" style="width: 100%">
+                SUBSCRIBE
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2023 Paradise Club Hotels. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Header scroll effect
+      window.addEventListener("scroll", function () {
+        const header = document.getElementById("main-header");
+        if (window.scrollY > 100) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      // Hotel selection interaction
+      document.querySelectorAll(".select-btn").forEach((button) => {
+        button.addEventListener("click", function () {
+          const hotelName =
+            this.closest(".hotel-card").querySelector(
+              ".hotel-name"
+            ).textContent;
+          alert(`You've selected ${hotelName}! Redirecting to booking page...`);
+          // In a real implementation, this would redirect to a booking page
+        });
+      });
+
+      window.addEventListener("scroll", function () {
+        const header = document.getElementById("main-header");
+        if (window.scrollY > 100) header.classList.add("scrolled");
+        else header.classList.remove("scrolled");
+      });
+
+      // Hotel selection (আগের মতোই)
+      document.querySelectorAll(".select-btn").forEach((button) => {
+        button.addEventListener("click", function () {
+          const hotelName =
+            this.closest(".hotel-card").querySelector(
+              ".hotel-name"
+            ).textContent;
+          alert(`You've selected ${hotelName}! Redirecting to booking page...`);
+        });
+      });
+
+      // Mobile menu toggle (alert বাদ)
+      const mobileBtn = document.querySelector(".mobile-menu-btn");
+      const menu = document.querySelector(".nav-links");
+
+      function closeMenu() {
+        menu.classList.remove("open");
+        mobileBtn.setAttribute("aria-expanded", "false");
+      }
+
+      mobileBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const isOpen = menu.classList.toggle("open");
+        mobileBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      // মেনুর বাইরে ক্লিক করলে বন্ধ
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target) && !mobileBtn.contains(e.target))
+          closeMenu();
+      });
+
+      // লিঙ্কে ক্লিক করলে বন্ধ
+      menu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", closeMenu);
+      });
+
+      // বড় স্ক্রিনে গেলে reset
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 992) closeMenu();
+      });
+    </script>
+  </body>
+</html>
